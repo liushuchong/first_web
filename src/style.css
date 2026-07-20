@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink-50 text-ink-800 antialiased;
+  }
+  /* 自定义滚动条，轻量不抢眼 */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-300 rounded-full;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-400;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  /* 阅读区排版：以 Tailwind typography 为基础做轻微定制 */
+  .prose-content {
+    @apply prose prose-slate max-w-none prose-headings:scroll-mt-24
+      prose-headings:font-semibold prose-a:text-brand-600
+      prose-a:no-underline hover:prose-a:underline
+      prose-code:bg-ink-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
+      prose-code:before:content-none prose-code:after:content-none
+      prose-pre:bg-ink-900 prose-pre:text-ink-100 prose-pre:rounded-xl
+      prose-th:text-left prose-img:rounded-xl;
+  }
+  .prose-content :where(h2):not(:where([class~="not-prose"] *)) {
+    @apply mt-12 pb-2 border-b border-ink-200;
+  }
+  .prose-content :where(h3):not(:where([class~="not-prose"] *)) {
+    @apply mt-8 text-ink-700;
+  }
+}
+
+/* 路由切换淡入 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* 移动端抽屉滑入 */
+.drawer-enter-active,
+.drawer-leave-active {
+  transition: transform 0.25s ease;
+}
+.drawer-enter-from,
+.drawer-leave-to {
+  transform: translateX(-100%);
+}
+
+/* 尊重「减少动态效果」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-enter-active,
+  .fade-leave-active,
+  .drawer-enter-active,
+  .drawer-leave-active {
+    transition: none;
+  }
+}
