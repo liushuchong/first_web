@@ -22,6 +22,13 @@ const entries = [
     title: '动态思维导图',
     desc: '一图看懂 2026-07-19 AI 动态：具身智能与 AI Coding 双主线。',
     tag: '全局视野'
+  },
+  {
+    to: '/glossary',
+    icon: 'glossary',
+    title: 'AI 名词解释',
+    desc: '用费曼学习法把 20 个核心概念讲成人话：一句话、类比、图解、进阶。',
+    tag: '查词速记'
   }
 ]
 
@@ -81,6 +88,7 @@ const quickStart = [
           <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 grid place-items-center">
             <svg v-if="item.icon === 'guide'" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h7v16H6a2 2 0 0 0-2 2z" /><path d="M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2h-5" /><path d="M8 7h5M8 10h5M8 13h3" /></svg>
             <svg v-else-if="item.icon === 'video'" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M10 9.5v5l4-2.5z" /></svg>
+            <svg v-else-if="item.icon === 'glossary'" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v15H6a2 2 0 0 0-2 2z" /><path d="M8 3v16" /><path d="M11 8h6M11 12h6M11 16h4" /></svg>
             <svg v-else class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5" /><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /><path d="M10.5 10.5 6.5 6.5M13.5 10.5l3.5-4M10.5 13.5 6.5 17.5M13.5 13.5l3.5 4" /></svg>
           </div>
           <span class="text-xs text-ink-400 bg-ink-50 px-2 py-1 rounded-full">{{ item.tag }}</span>

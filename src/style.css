@@ -67,6 +67,14 @@
   transform: translateX(-100%);
 }
 
+/* 术语卡片 / 原生 details 统一去除默认三角，使用自定义箭头 */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
 /* 尊重「减少动态效果」偏好 */
 @media (prefers-reduced-motion: reduce) {
   html {

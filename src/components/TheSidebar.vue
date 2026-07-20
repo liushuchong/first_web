@@ -69,6 +69,11 @@ function onNavigate() {
                 <circle cx="19" cy="19" r="2" />
                 <path d="M10.5 10.5 6.5 6.5M13.5 10.5l3.5-4M10.5 13.5 6.5 17.5M13.5 13.5l3.5 4" />
               </template>
+              <template v-else-if="item.icon === 'glossary'">
+                <path d="M4 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v15H6a2 2 0 0 0-2 2z" />
+                <path d="M8 3v16" />
+                <path d="M11 8h6M11 12h6M11 16h4" />
+              </template>
             </svg>
             <span class="truncate">{{ item.label }}</span>
           </RouterLink>

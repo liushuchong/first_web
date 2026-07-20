@@ -8,7 +8,8 @@ const nav = [
   { to: '/', icon: 'home', label: '首页' },
   { to: '/guide', icon: 'guide', label: '使用指南' },
   { to: '/videos', icon: 'video', label: '学习视频' },
-  { to: '/mindmap', icon: 'mindmap', label: '思维导图' }
+  { to: '/mindmap', icon: 'mindmap', label: '思维导图' },
+  { to: '/glossary', icon: 'glossary', label: '名词解释' }
 ]
 
 const route = useRoute()
